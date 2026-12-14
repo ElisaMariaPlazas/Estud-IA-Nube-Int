@@ -10,20 +10,26 @@
 set -euo pipefail
 source "$(dirname "$0")/comun.sh"
 
-ORIGEN="${1:-$CURSO}"
+# Sin URL: el curso tal como está en GitHub (el remoto origin de tu carpeta del curso).
+# Si tu carpeta no tiene remoto, se usa la copia local (solo lo que está confirmado en Git).
+if [ -n "${1:-}" ]; then
+  ORIGEN="$1"; NOMBRE="$(basename "${ORIGEN%.git}")"
+else
+  ORIGEN="$(git -C "$(ruta_nativa "$CURSO")" remote get-url origin 2>/dev/null || echo "$CURSO")"; NOMBRE="curso"
+fi
 REF="${2:-}"
-NOMBRE="$(basename "${ORIGEN%.git}")"
-[ "$ORIGEN" = "$CURSO" ] && NOMBRE="curso"
 DESTINO="$CLASE/entrada-limpia/$NOMBRE"
 
 titulo "Entrada limpia de $ORIGEN"
 rm -rf "$DESTINO"
 mkdir -p "$CLASE/entrada-limpia"
-if [ -n "$REF" ]; then
-  git clone --quiet --depth 1 --branch "$REF" "$ORIGEN" "$DESTINO"
-else
+# git.exe en Windows necesita rutas C:/...; ruta_nativa las convierte (en Linux/macOS no cambia nada)
+DESTINO_GIT="$(ruta_nativa "$DESTINO")"
+if [ -d "$ORIGEN/.git" ]; then
   # Un repositorio local se copia con --no-local para que no reuse nada de tu carpeta de trabajo
-  if [ -d "$ORIGEN/.git" ]; then git clone --quiet --no-local "$ORIGEN" "$DESTINO"; else git clone --quiet --depth 1 "$ORIGEN" "$DESTINO"; fi
+  git clone --quiet --no-local ${REF:+--branch "$REF"} "$(ruta_nativa "$ORIGEN")" "$DESTINO_GIT"
+else
+  git clone --quiet --depth 1 ${REF:+--branch "$REF"} "$ORIGEN" "$DESTINO_GIT"
 fi
 
 cd "$DESTINO"
