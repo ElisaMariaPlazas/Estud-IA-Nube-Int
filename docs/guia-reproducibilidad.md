@@ -73,6 +73,8 @@ Un README útil se puede seguir **al pie de la letra** sin preguntarle nada al a
 
 ## 4 · Versión, entrada y salida
 
+![De la afirmación a la prueba](../clases/clase-09/img/afirmacion-prueba.png)
+
 Toda prueba responde tres preguntas. Si falta una, la prueba dice menos de lo que parece.
 
 | Pregunta | Qué es | Cómo se obtiene | Ejemplo en clase |
@@ -146,6 +148,8 @@ Una **auditoría** es revisar un sistema contra una **lista acordada** y dejar *
 ### Las cuatro casillas
 
 En cada punto de `lista-de-chequeo.md` se marca **una sola** casilla:
+
+![Las cuatro casillas](../clases/clase-09/img/cuatro-casillas.png)
 
 | Casilla | Cuándo | Ejemplo de evidencia |
 | --- | --- | --- |

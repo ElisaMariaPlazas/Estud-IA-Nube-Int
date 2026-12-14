@@ -22,10 +22,7 @@ Hoy respondemos tres preguntas:
 
 Cada frase de tu README o de tu defensa es una **afirmación**. Para que otra persona confíe en ella, tiene que poder seguirla hasta una **prueba** que pueda repetir:
 
-```text
-«Rechaza pedidos pequeños»  →  prueba M3 de verificar.sh  →  versión 0.4.0, PEDIDO_MINIMO=20000  →  422 «Pedido mínimo: 20000 pesos»
-     afirmación                    la prueba                       versión y entrada                     salida
-```
+![De la afirmación a la prueba](img/afirmacion-prueba.png)
 
 Si falta alguna de las piezas, la afirmación queda **sin prueba**. Y si la prueba corrió con otra versión u otra configuración, prueba otra cosa. Esto no es desconfianza: es lo que hace cualquier equipo antes de poner algo en producción o de recibir un sistema de otro equipo.
 
@@ -38,27 +35,13 @@ Si falta alguna de las piezas, la afirmación queda **sin prueba**. Y si la prue
 
 **Cómo vamos a trabajar.** Primero lo hace el profesor, luego lo haces con él y después en tu proyecto, con otra persona revisándolo. Hoy no agregues funciones nuevas: la revisión prioriza defectos de **validación, acceso, reversión o documentación**. Si algo falla, copia en el chat el comando que escribiste y la primera línea que dice `Error`.
 
-### Cómo leer esta guía
-
-Cada paso tiene la misma forma, para que no te pierdas:
-
-- **Dónde estás:** la carpeta desde donde escribes. Si dudas, escribe `pwd` y compara el final de la ruta.
-- **Escribe:** los comandos, uno por línea. Cópialos tal cual (sin el `$` si aparece).
-- **Qué hace:** en una frase.
-- **Debes ver:** la salida esperada, o su parte importante. La tuya puede tener otras fechas, otro commit u otra carpeta al principio de la ruta.
-- **Si no ves eso:** qué revisar antes de pedir ayuda. Si sigue sin salir, copia en el chat el comando y la primera línea que dice `Error`.
-- **☐ Casillas:** márcalas cuando veas el resultado, no cuando escribas el comando.
-
-**Más a fondo.** Las ideas de hoy, explicadas con más calma y con su nombre en AWS, Azure y Google Cloud, están en la guía temática `docs/guia-reproducibilidad.md`.
-
 ### Alistamiento (antes de la clase)
 
 Hazlo en casa: construir la imagen la primera vez tarda unos minutos y en clase no hay tiempo de esperar.
 
 **Paso A · Actualiza la carpeta del curso**
 
-- **Dónde estás:** la carpeta donde clonaste el curso, `estudia-nube`.
-- **Escribe:**
+Estás en la carpeta donde clonaste el curso, `estudia-nube`.
 
 ```bash
 cd estudia-nube
@@ -66,29 +49,32 @@ git pull
 ls clases
 ```
 
-- **Debes ver:** en la lista aparece `clase-09`.
-- **Si no ves eso:** `git status` te dice si tienes cambios sin guardar que impiden el `pull`. Si los tienes y no los necesitas, pregúntale al profesor antes de borrarlos.
+Debes ver: en la lista aparece `clase-09`.
+
+**Si no sale así.** `git status` te dice si tienes cambios sin guardar que impiden el `pull`. Si los tienes y no los necesitas, pregúntale al profesor antes de borrarlos.
+
 - [ ] Ves `clase-09`.
 
 **Paso B · Revisa que tengas todo**
 
-- **Dónde estás:** `estudia-nube`. Abre Docker Desktop y espera a que diga que está corriendo.
-- **Escribe:**
+Estás en `estudia-nube`. Abre Docker Desktop y espera a que diga que está corriendo.
 
 ```bash
 cd clases/clase-09
 bash scripts/verificar-instalacion.sh
 ```
 
-- **Qué hace:** revisa git, Docker, Docker Compose, curl y que el puerto 9000 esté libre. No cambia nada.
-- **Debes ver:** cinco líneas con ✔ y al final `Todo listo para la Clase 9.`
-- **Si no ves eso:** cada ✘ dice qué falta. El más común es `El puerto 9000 está ocupado`: escribe `docker ps`, mira qué contenedor usa el 9000 y apágalo desde la carpeta de su clase con `docker compose down`.
+Revisa git, Docker, Docker Compose, curl y que el puerto 9000 esté libre. No cambia nada.
+
+Debes ver: cinco líneas con ✔ y al final `Todo listo para la Clase 9.`
+
+**Si no sale así.** Cada ✘ dice qué falta. El más común es `El puerto 9000 está ocupado`: escribe `docker ps`, mira qué contenedor usa el 9000 y apágalo desde la carpeta de su clase con `docker compose down`.
+
 - [ ] Dice `Todo listo para la Clase 9.`
 
 **Paso C · Construye la imagen del caso**
 
-- **Dónde estás:** `clases/clase-09`.
-- **Escribe:**
+Estás en `clases/clase-09`.
 
 ```bash
 cd caso-mercado
@@ -96,9 +82,12 @@ cp .env.ejemplo .env
 docker compose build
 ```
 
-- **Qué hace:** crea tu `.env` local (Git no lo sube) y construye la imagen `mercado-raices:0.4.0`.
-- **Debes ver:** al final, una línea parecida a `mercado-raices:0.4.0  Built`.
-- **Si no ves eso:** si dice `env file ... not found`, te faltó el `cp`. Si se queda descargando, revisa tu internet y vuelve a escribir `docker compose build`: continúa donde quedó.
+Crea tu `.env` local (Git no lo sube) y construye la imagen `mercado-raices:0.4.0`.
+
+Debes ver: al final, una línea parecida a `mercado-raices:0.4.0  Built`.
+
+**Si no sale así.** Si dice `env file ... not found`, te faltó el `cp`. Si se queda descargando, revisa tu internet y vuelve a escribir `docker compose build`: continúa donde quedó.
+
 - [ ] La imagen quedó construida.
 
 **Paso D · Alista tu proyecto**
@@ -117,7 +106,7 @@ docker compose build
 
 ### Reproducibilidad en 10 minutos (léelo antes de la clase)
 
-Seis ideas. Al final hay cuatro preguntas.
+Si nunca has revisado un proyecto ajeno, esta sección es para ti. Son seis ideas. Al final hay cuatro preguntas. Si quieres más ejemplos y el equivalente en AWS, Azure y Google Cloud, lee la guía temática `docs/guia-reproducibilidad.md`.
 
 **1 · «En mi computador funciona» no es una prueba**
 
@@ -238,16 +227,17 @@ bash scripts/entrada-limpia.sh
 - [ ] Anotaste el **commit**: es la versión que estás revisando.
 - [ ] Ves que el `.env` del caso **no llegó**. En tu carpeta de trabajo sí existe (lo creaste en el alistamiento). Esa es la diferencia entre tu computador y el de otra persona.
 
-- **Dónde estás:** `clases/clase-09`. El script no te cambia de carpeta.
-- **Qué hace:** descarga el curso desde GitHub en `entrada-limpia/curso`, como lo haría otra persona, y compara lo que pide el proyecto con lo que llegó.
-- **Si no ves eso:** si dice que no pudo descargar, revisa tu internet y que `git remote -v` (en la carpeta del curso) muestre `github.com/dlemusg/Estud-IA-Nube-Int`. Si la carpeta `entrada-limpia/` ya existía de un intento anterior, el script la reemplaza.
+**Para entender · qué hizo el script.** Descargó el curso desde GitHub en `entrada-limpia/curso`, como lo haría otra persona, y comparó lo que pide el proyecto con lo que llegó. No te cambia de carpeta: sigues en `clases/clase-09`.
+
+**Si no sale así.** Si dice que no pudo descargar, revisa tu internet y que `git remote -v` (en la carpeta del curso) muestre `github.com/dlemusg/Estud-IA-Nube-Int`. Si la carpeta `entrada-limpia/` ya existía de un intento anterior, el script la reemplaza.
 
 **Predice antes de ver.** El README versión A dice `docker compose up -d --build`. ¿Qué va a pasar en la copia limpia? ______________________
 
 **Paso 2 · Sigue el README versión A al pie de la letra**
 
-- **Dónde estás:** empiezas en `clases/clase-09`. Con el primer `cd` entras a la **copia limpia** del caso; compruébalo con `pwd`: la ruta debe contener `entrada-limpia/curso`.
-- **Qué haces:** lees el README A con `cat` y escribes sus comandos **tal como están**, aunque ya sepas que uno va a fallar. Así trabaja un auditor: no corrige por su cuenta, anota lo que pasa.
+Empiezas en `clases/clase-09`. Con el primer `cd` entras a la **copia limpia** del caso; compruébalo con `pwd`: la ruta debe contener `entrada-limpia/curso`.
+
+Lees el README A con `cat` y escribes sus comandos **tal como están**, aunque ya sepas que uno va a fallar. Así trabaja un auditor: no corrige por su cuenta, anota lo que pasa.
 
 ```bash
 cd entrada-limpia/curso/clases/clase-09/caso-mercado
@@ -297,8 +287,9 @@ bash scripts/auditar.sh caso-mercado caso-mercado/README-version-a.md
 
 - [ ] Cuentas cinco ✘ y tres afirmaciones para seguir.
 
-- **Dónde estás:** los cinco `..` te sacan de la copia limpia (`caso-mercado` → `clase-09` → `clases` → `curso` → `entrada-limpia` → tu `clase-09`). Compruébalo con `pwd`: debe terminar en `clases/clase-09`, sin `entrada-limpia`.
-- **Si no ves eso:** `No such file or directory` quiere decir que no estás en una carpeta `clases/clase-09`. Escribe `pwd`, y si hace falta, `cd` hasta ella.
+Los cinco `..` te sacan de la copia limpia (`caso-mercado` → `clase-09` → `clases` → `curso` → `entrada-limpia` → tu `clase-09`). Compruébalo con `pwd`: debe terminar en `clases/clase-09`, sin `entrada-limpia`.
+
+**Si no sale así.** `No such file or directory` quiere decir que no estás en una carpeta `clases/clase-09`. Escribe `pwd`, y si hace falta, `cd` hasta ella.
 
 **Para entender · lo que `auditar.sh` no hace.** Solo **lee archivos**. Un ✔ suyo dice que algo está escrito, no que funciona: «hay un Dockerfile» no prueba que la imagen se construya. Por eso la lista de chequeo tiene dos columnas distintas, **comprobado** y **solo leído**.
 
@@ -330,8 +321,9 @@ Resultado: 5 de 5 pruebas pasan.
 - [ ] Llegaste a «5 de 5» sin preguntarle nada a nadie.
 - [ ] La salida es **igual** a la que el README B dice que debes ver.
 
-- **Qué hace cada comando:** `cp` crea el `.env` en la copia limpia (el paso que al A le faltaba); `up -d --build --wait` construye, enciende y **espera** a que el contenedor esté sano; `ps` muestra qué imagen y etiqueta corren; `verificar.sh` hace las cinco pruebas de aceptación.
-- **Si no ves eso:** `port is already allocated` quiere decir que otro contenedor usa el 9000: `docker ps` para ver cuál y apágalo. Si una prueba falla, mira los registros con `docker compose logs mercado | tail -20` y copia la primera línea con `Error`.
+**Qué hace cada comando.** `cp` crea el `.env` en la copia limpia (el paso que al A le faltaba); `up -d --build --wait` construye, enciende y **espera** a que el contenedor esté sano; `ps` muestra qué imagen y etiqueta corren; `verificar.sh` hace las cinco pruebas de aceptación.
+
+**Si no sale así.** `port is already allocated` quiere decir que otro contenedor usa el 9000: `docker ps` para ver cuál y apágalo. Si una prueba falla, mira los registros con `docker compose logs mercado | tail -20` y copia la primera línea con `Error`.
 
 **Paso 5 · Compara los dos README**
 
@@ -349,7 +341,8 @@ cd ../../../../..       # vuelves a tu clases/clase-09 (no la copia limpia)
 pwd
 ```
 
-- **Debes ver:** `pwd` termina en `clases/clase-09` y la ruta **no** contiene `entrada-limpia`.
+Debes ver: `pwd` termina en `clases/clase-09` y la ruta **no** contiene `entrada-limpia`.
+
 - [ ] El caso está apagado (`docker ps` no muestra `mercado`).
 
 ## Ejercicio 3 · De la afirmación a la prueba
@@ -452,8 +445,9 @@ Ejemplo de alcance escrito:
 
 *1.1 · Descárgalo como lo haría otra persona.*
 
-- **Dónde estás:** `clases/clase-09`. Compruébalo con `pwd`: debe terminar en `clases/clase-09`.
-- **Escribe** (cambia `USUARIO/REPOSITORIO` por el de tu pareja; cópialo de la barra del navegador):
+Estás en `clases/clase-09`. Compruébalo con `pwd`: debe terminar en `clases/clase-09`.
+
+Escribe (cambia `USUARIO/REPOSITORIO` por el de tu pareja; cópialo de la barra del navegador):
 
 ```bash
 bash scripts/entrada-limpia.sh https://github.com/USUARIO/REPOSITORIO
@@ -465,8 +459,10 @@ bash scripts/entrada-limpia.sh https://github.com/USUARIO/REPOSITORIO
 SOLO=proyectos/mi-proyecto bash scripts/entrada-limpia.sh https://github.com/USUARIO/REPOSITORIO
 ```
 
-- **Debes ver:** `== Entrada limpia de ... ==`, la carpeta, la **versión** (un commit) y la lista de lo que no llegó.
-- **Si no ves eso:** `Repository not found` significa que es privado o que la dirección está mal. Pídele que lo haga público por hoy o que te agregue como colaborador. Si no se puede, escribe en el alcance que revisaste el código en GitHub sin descargarlo, y sigue desde el paso 2 leyendo en el navegador.
+Debes ver: `== Entrada limpia de ... ==`, la carpeta, la **versión** (un commit) y la lista de lo que no llegó.
+
+**Si no sale así.** `Repository not found` significa que es privado o que la dirección está mal. Pídele que lo haga público por hoy o que te agregue como colaborador. Si no se puede, escribe en el alcance que revisaste el código en GitHub sin descargarlo, y sigue desde el paso 2 leyendo en el navegador.
+
 - [ ] Anotaste el commit.
 
 *1.2 · Abre el acta.*
@@ -505,6 +501,8 @@ bash scripts/auditar.sh entrada-limpia/REPOSITORIO
 ```
 
    Te deja pistas ✔, ✘ y ?. Recuerda: lo que `auditar.sh` marca con ✔ va en **solo leído**, a menos que tú lo hayas visto funcionar.
+
+![Las cuatro casillas de la lista de chequeo](img/cuatro-casillas.png)
 
 *2.2 · Recorre los nueve puntos.* Pega la tabla de `lista-de-chequeo.md` en la sección 2 del acta. Para cada punto, haz la revisión de esta tabla, marca **una sola** casilla y escribe la evidencia (el comando y lo que viste, o el archivo y la línea):
 
@@ -580,8 +578,7 @@ bash scripts/auditar.sh entrada-limpia/REPOSITORIO
 
 Al preparar esta clase, el ensayo encontró algo: la prueba M5 («el pedido creado se puede consultar») a veces fallaba. El Dockerfile de Mercado Raíces arranca **dos procesos** de gunicorn y cada uno guarda sus pedidos en su propia memoria: si el pedido se crea en uno y la consulta cae en el otro, responde 404.
 
-- **Dónde estás:** tu `clases/clase-09` (no la copia limpia). Ahí está el `.env` que creaste en el alistamiento.
-- **Escribe:**
+Estás en tu `clases/clase-09` (no la copia limpia). Ahí está el `.env` que creaste en el alistamiento.
 
 ```bash
 cd caso-mercado
@@ -589,7 +586,7 @@ docker compose -f compose.yaml -f fallas/dos-procesos.yaml up -d --wait
 bash repetir.sh 10
 ```
 
-- **Qué hace:** el segundo `-f` agrega un archivo que cambia **solo** una cosa: arranca dos procesos en vez de uno. `repetir.sh 10` corre las cinco pruebas diez veces y cuenta cuántas vueltas pasan completas.
+El segundo `-f` agrega un archivo que cambia **solo** una cosa: arranca dos procesos en vez de uno. `repetir.sh 10` corre las cinco pruebas diez veces y cuenta cuántas vueltas pasan completas.
 
 ```text
   vuelta  1: 5 de 5
@@ -616,7 +613,8 @@ Resultado: 10 de 10 vueltas pasan completas.
 - [ ] Viste fallar M5 con dos procesos (tu número puede ser distinto de 7: es al azar).
 - [ ] Con un proceso, 10 de 10.
 
-- **Si no ves eso:** si con dos procesos sale 10 de 10, es suerte: repite con `bash repetir.sh 20`. Para comprobar qué configuración corre: `docker compose -f compose.yaml -f fallas/dos-procesos.yaml config | grep workers` debe mostrar `--workers 2`.
+**Si no sale así.** Si con dos procesos sale 10 de 10, es suerte: repite con `bash repetir.sh 20`. Para comprobar qué configuración corre: `docker compose -f compose.yaml -f fallas/dos-procesos.yaml config | grep workers` debe mostrar `--workers 2`.
+
 - Al terminar: `docker compose down` y `cd ..` para volver a `clases/clase-09`.
 
 **Para entender.** Fíjate en tres cosas. La prueba no estaba mal: **encontró** el defecto; borrarla habría escondido el problema. La corrección no agrega nada nuevo: quita una causa. Y el efecto se comprueba con la misma prueba de antes, no con una nueva. Ojo: un solo proceso arregla la consulta, pero los pedidos siguen en memoria. Eso se declara como limitación (ejercicio 6).
@@ -720,14 +718,14 @@ Es la que incluye la corrección de hoy.
 
 *1.1 · Revisa que no quede nada por guardar.*
 
-- **Dónde estás:** la carpeta de **tu** proyecto (no la del curso).
-- **Escribe:**
+Estás en la carpeta de **tu** proyecto (no la del curso).
 
 ```bash
 git status
 ```
 
-- **Debes ver:** `nothing to commit, working tree clean`, o la lista de archivos que cambiaste hoy.
+Debes ver: `nothing to commit, working tree clean`, o la lista de archivos que cambiaste hoy.
+
 - **Si ves archivos que no quieres subir** (un `.env`, una carpeta `entrada-limpia/`): no los agregues. Agrégalos a `.gitignore`.
 
 *1.2 · Guarda, marca y sube.*
@@ -739,7 +737,8 @@ git tag -a v1.0.0-candidata -m "Versión para la defensa"
 git push --follow-tags
 ```
 
-- **Qué hace:** guarda los cambios, pone el nombre `v1.0.0-candidata` en ese commit y sube los dos a GitHub.
+Guarda los cambios, pone el nombre `v1.0.0-candidata` en ese commit y sube los dos a GitHub.
+
 - **Si `git commit` dice `nothing to commit`:** no pasa nada, ya estaba guardado. Sigue con el `git tag`.
 - **Si `git tag` dice `already exists`:** ya la habías creado en otro commit. Usa otro nombre, como `v1.0.0-candidata.2`.
 
@@ -749,7 +748,8 @@ git push --follow-tags
 git show v1.0.0-candidata --no-patch --format='%h · %ad · %s'
 ```
 
-- **Debes ver:** el commit de tu corrección de hoy.
+Debes ver: el commit de tu corrección de hoy.
+
 - [ ] En GitHub, en la página de tu repositorio, *Tags* muestra `v1.0.0-candidata`.
 
 *1.4 · Anota la imagen*, si tu proyecto construye una:
