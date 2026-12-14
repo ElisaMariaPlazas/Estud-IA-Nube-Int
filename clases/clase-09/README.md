@@ -178,7 +178,7 @@ Todos se escriben desde `clases/clase-09` (los de `docker compose`, `verificar.s
 | `bash verificar.sh` | Las cinco pruebas de aceptación de Mercado Raíces | Crea pedidos de prueba |
 | `bash repetir.sh 10` | Repite `verificar.sh` diez veces y cuenta cuántas pasan completas | Crea pedidos de prueba |
 | `docker compose exec mercado printenv PEDIDO_MINIMO` | Muestra la configuración que **de verdad** está corriendo | No |
-| `git tag -a v0.4.0-candidata -m "..."` | Marca la versión que vas a defender | **Sí** (en tu repositorio) |
+| `git tag -a v1.0.0-candidata -m "..."` | Marca la versión que vas a defender | **Sí** (en tu repositorio) |
 | `docker compose down` | Apaga el caso | **Sí** |
 
 ### El laboratorio
@@ -416,7 +416,7 @@ cat ejercicios/afirmaciones/README.md
 
 | | Prueba | Versión, entrada y salida | ¿Misma configuración? | Veredicto | Frase honesta |
 |---|---|---|---|---|---|
-| «Rechaza pedidos pequeños» | M3 de `verificar.sh` | 720ea60 · `PEDIDO_MINIMO=0` · 201 | No: la frase supone el mínimo de 20 000 | Contradicha con esa configuración | «Con `PEDIDO_MINIMO=20000`, un pedido de 5 000 se rechaza con 422 (M3, 13 dic)» |
+| «Rechaza pedidos pequeños» | M3 de `verificar.sh` | 720ea60 · `PEDIDO_MINIMO=0` · 201 | No: la frase supone el mínimo de 20 000 | Contradicha con esa configuración | «Con `PEDIDO_MINIMO=20000`, un pedido por debajo del mínimo se rechaza con 422 (M3, 13 dic)» |
 
 **Predice antes de ver.** ¿Cuál crees que sale peor librada? ______________________
 
