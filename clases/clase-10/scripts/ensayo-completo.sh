@@ -21,14 +21,14 @@ mkdir -p "$SAL"
 
 REPO=/tmp/villa-nube-entrega
 actual=""
-archivo() { actual="$SAL/$1"; printf '# %s\n# Ensayo real de la Clase 10 · %s\n\n' "$2" "$(date -u '+%Y-%m-%d %H:%M UTC')" > "$actual"; echo "══ $1 · $2"; }
+archivo() { actual="$SAL/$1"; echo "══ $1 · $2"; printf '# %s\n# Ensayo real de la Clase 10 · %s\n\n' "$2" "$(date -u '+%Y-%m-%d %H:%M UTC')" | tee "$actual"; }
 nota()    { printf '\n# %s\n' "$*" | tee -a "$actual"; }
 # correr "texto que se muestra" comando...   → muestra "$ texto", corre el comando y guarda todo
 correr()  { local m="$1"; shift; printf '$ %s\n' "$m" | tee -a "$actual"; "$@" 2>&1 | sed "s#$ENSAYO_PUSH_URL#https://github.com/…#g" | tee -a "$actual"; return "${PIPESTATUS[0]}"; }
 # como correr, pero un fallo es parte del ensayo (no lo detiene)
 correr_puede_fallar() { correr "$@" || printf '(código de salida %s)\n' "$?" | tee -a "$actual"; }
 en_repo() { (cd "$REPO" && "$@"); }
-subir()   { en_repo git push -q "$ENSAYO_PUSH_URL" "HEAD:$ENSAYO_RAMA" 2>&1 | sed "s#$ENSAYO_PUSH_URL#…#g"; }
+subir()   { en_repo git push -q "$ENSAYO_PUSH_URL" "HEAD:$ENSAYO_RAMA" >/dev/null 2>&1; }
 commit_corto() { en_repo git rev-parse --short=7 HEAD; }
 
 borrar_rama() { git push -q "$ENSAYO_PUSH_URL" --delete "$ENSAYO_RAMA" >/dev/null 2>&1 || true; }
@@ -108,9 +108,8 @@ correr "MAX=300 bash scripts/esperar.sh desarrollo Degraded $C" env MAX=300 bash
 correr "bash scripts/estado.sh" bash scripts/estado.sh
 correr "kubectl get pods -n desarrollo" kubectl get pods -n desarrollo
 POD=$(kubectl -n desarrollo get pods -l app=villa-nube --sort-by=.metadata.creationTimestamp -o jsonpath='{.items[-1:].metadata.name}')
-correr "kubectl logs -n desarrollo $POD --tail=3" sh -c "kubectl logs -n desarrollo $POD | grep -m1 CANAL || kubectl logs -n desarrollo $POD --tail=3"
-correr "kubectl get application villa-nube-desarrollo -n argocd -o jsonpath='{.status.health.message}'" \
-  sh -c "kubectl get application villa-nube-desarrollo -n argocd -o jsonpath='{.status.resources[?(@.kind==\"Deployment\")].health.message}'; echo"
+correr "kubectl logs -n desarrollo $POD | grep ERROR | tail -2" sh -c "kubectl logs -n desarrollo $POD | grep ERROR | tail -2"
+correr "kubectl describe deployment villa-nube -n desarrollo | grep -A4 Conditions" sh -c "kubectl describe deployment villa-nube -n desarrollo | grep -A4 Conditions"
 nota "Producción no se enteró: sigue en 1.0.0 atendiendo."
 correr "bash scripts/probar-entorno.sh produccion" bash scripts/probar-entorno.sh produccion
 

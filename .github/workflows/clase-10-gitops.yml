@@ -78,6 +78,7 @@ jobs:
           curl -sSLo minikube https://github.com/kubernetes/minikube/releases/latest/download/minikube-linux-amd64
           sudo install minikube /usr/local/bin/minikube && rm minikube
           minikube start --driver=docker --cpus=2 --memory=4096
+          kubectl wait --for=condition=Ready node --all --timeout=180s
           kubectl get nodes
 
       - name: Construir las versiones de Villa Nube
@@ -89,8 +90,11 @@ jobs:
           ENSAYO_LEER_URL: https://github.com/${{ github.repository }}
           ENSAYO_RAMA: ensayo/clase-10-${{ github.run_id }}
         run: |
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Los commits "a mano" del ensayo los firma una estudiante de ejemplo;
+          # los del workflow de promoción, github-actions[bot] (como en el repositorio real)
+          git config --global user.name "Estudiante"
+          git config --global user.email "estudiante@ejemplo.invalid"
+          kubectl wait --for=condition=Ready node --all --timeout=180s
           bash scripts/ensayo-completo.sh
 
       - name: Estado del clúster (si algo falló)

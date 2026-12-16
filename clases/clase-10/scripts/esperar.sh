@@ -19,8 +19,13 @@ leer() { kubectl -n argocd get application "$app" -o jsonpath="$1" 2>/dev/null; 
 anterior=""; t=0
 while :; do
   s=$(leer '{.status.sync.status}'); h=$(leer '{.status.health.status}'); r=$(leer '{.status.sync.revision}' | cut -c1-7)
-  pods=$(kubectl -n "$entorno" get deployment villa-nube -o jsonpath='{.status.readyReplicas}/{.spec.replicas}' 2>/dev/null)
-  linea="$s · $h · commit ${r:--} · pods listos ${pods:-0/?}"
+  listos=$(kubectl -n "$entorno" get deployment villa-nube -o jsonpath='{.status.readyReplicas}' 2>/dev/null)
+  pide=$(kubectl -n "$entorno" get deployment villa-nube -o jsonpath='{.spec.replicas}' 2>/dev/null)
+  if [ -z "$s" ]; then
+    linea="(Argo CD todavía no revisa esta aplicación)"
+  else
+    linea="$s · $h · commit ${r:--} · pods listos ${listos:-0}/${pide:-?}"
+  fi
   if [ "$linea" != "$anterior" ]; then
     printf "  %4ss  %s\n" "$t" "$linea"; anterior="$linea"
   fi

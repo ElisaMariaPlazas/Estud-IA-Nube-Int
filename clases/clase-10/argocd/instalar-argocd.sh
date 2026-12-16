@@ -48,7 +48,8 @@ kubectl -n argocd rollout status deployment argocd-repo-server --timeout=300s >/
 kubectl -n argocd rollout status deployment argocd-server --timeout=300s >/dev/null
 kubectl -n argocd rollout status statefulset argocd-application-controller --timeout=300s >/dev/null
 echo "  ✔ Argo CD listo"
+sleep 5   # deja terminar las copias viejas que reemplazó el reinicio
 echo
-kubectl -n argocd get pods
+kubectl -n argocd get pods --field-selector=status.phase=Running
 echo
 echo "Siguiente paso: conecta tu repositorio →  bash scripts/conectar-repo.sh https://github.com/TU-USUARIO/villa-nube-entrega"

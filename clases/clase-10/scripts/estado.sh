@@ -9,7 +9,7 @@
 #   COMMIT     el commit de Git que Argo CD aplicó (compáralo con git log --oneline)
 #   VERSIÓN    la imagen que pide el Deployment
 #   PODS       pods listos / pods que pide el Deployment
-printf "%-12s %-11s %-12s %-9s %-9s %s\n" "ENTORNO" "SINCRONÍA" "SALUD" "COMMIT" "VERSIÓN" "PODS"
+echo "ENTORNO      SINCRONÍA   SALUD        COMMIT    VERSIÓN   PODS"
 for entorno in desarrollo produccion; do
   app="villa-nube-$entorno"
   if ! kubectl -n argocd get application "$app" >/dev/null 2>&1; then
