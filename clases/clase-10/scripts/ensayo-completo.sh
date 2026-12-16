@@ -48,6 +48,10 @@ correr "cd villa-nube-entrega && ls" en_repo ls
 correr "cat entornos/produccion/kustomization.yaml | grep -v '^#'" en_repo sh -c "grep -v '^#' entornos/produccion/kustomization.yaml"
 correr "kubectl kustomize entornos/desarrollo | grep -E 'namespace:|image:|replicas:' " en_repo sh -c "kubectl kustomize entornos/desarrollo | grep -E 'namespace:|image:|replicas:'"
 nota "git push -u origin main  (en el ensayo: una rama temporal del repositorio del curso)"
+# El token del ensayo no puede subir workflows (.github/workflows): en la rama temporal van sin ellos.
+# Argo CD no los necesita; el workflow promover.yml se revisa con actionlint en el job «revisar».
+en_repo git rm -rq .github
+en_repo git commit -q --amend --no-edit
 subir
 COMMIT_INICIAL=$(commit_corto)
 

@@ -29,9 +29,10 @@ else malo "git no sabe tu nombre" "git config --global user.name \"Tu Nombre\"  
 echo "4 · El clúster"
 if command -v minikube >/dev/null 2>&1 && minikube status >/dev/null 2>&1; then bien "minikube está encendido"
 else malo "minikube no está encendido" "Escribe: minikube start --driver=docker --memory=4096"; fi
-if command -v kubectl >/dev/null 2>&1 && kubectl get nodes 2>/dev/null | grep -q " Ready"; then
-  bien "El nodo responde"
-else malo "kubectl no ve un nodo Ready" "Espera un minuto después de minikube start, o: kubectl config use-context minikube"; fi
+listo=$(kubectl get nodes -o jsonpath='{.items[0].status.conditions[?(@.type=="Ready")].status}' 2>/dev/null)
+if [ "$listo" = "True" ]; then bien "El nodo responde y está Ready"
+elif [ -n "$listo" ]; then malo "El nodo todavía está arrancando (NotReady)" "Espera un minuto y vuelve a correr este script"
+else malo "kubectl no ve el nodo" "Espera un minuto después de minikube start, o: kubectl config use-context minikube"; fi
 
 echo "5 · Memoria del clúster (Argo CD necesita espacio)"
 if command -v minikube >/dev/null 2>&1 && minikube status >/dev/null 2>&1; then
