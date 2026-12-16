@@ -109,7 +109,6 @@ correr "bash scripts/estado.sh" bash scripts/estado.sh
 correr "kubectl get pods -n desarrollo" kubectl get pods -n desarrollo
 POD=$(kubectl -n desarrollo get pods -l app=villa-nube --sort-by=.metadata.creationTimestamp -o jsonpath='{.items[-1:].metadata.name}')
 correr "kubectl logs -n desarrollo $POD | grep ERROR | tail -2" sh -c "kubectl logs -n desarrollo $POD | grep ERROR | tail -2"
-correr "kubectl describe deployment villa-nube -n desarrollo | grep -A4 Conditions" sh -c "kubectl describe deployment villa-nube -n desarrollo | grep -A4 Conditions"
 nota "Producción no se enteró: sigue en 1.0.0 atendiendo."
 correr "bash scripts/probar-entorno.sh produccion" bash scripts/probar-entorno.sh produccion
 
