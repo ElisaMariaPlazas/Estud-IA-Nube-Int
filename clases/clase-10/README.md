@@ -375,6 +375,8 @@ desarrollo   Synced      Healthy      a54e5bc   1.0.0     1/1
 produccion   Synced      Healthy      a54e5bc   1.0.0     2/2
 ```
 
+![Lo que te dice Argo CD](img/estados-argocd.png)
+
 | Columna | Qué te dice |
 |---|---|
 | `SINCRONÍA` | `Synced`: el clúster es igual a Git |
@@ -438,6 +440,8 @@ Resultado: 5 pasaron, 0 fallaron
 *Individual · 25 minutos (práctica guiada).*
 
 **Qué vas a aprender:** a promover una versión con un workflow, a ver cómo producción **espera** una aprobación y a decidir con evidencia, no con el color del pipeline.
+
+![Cómo llega una versión a producción](img/promocion.png)
 
 > **Pista B:** este ejercicio lo haces completo en GitHub. La parte de Argo CD (pasos 4 y 5) la lees en `ejercicios/salidas/04-promover-1-2-0.txt`.
 
